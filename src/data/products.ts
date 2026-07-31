@@ -1,0 +1,196 @@
+import { Product } from '../types';
+
+export const PRODUCTS_DATA: Product[] = [
+  {
+    id: 'crushed-pineapple-sriracha',
+    name: 'Pineapple Sriracha Elixir',
+    subtext: 'Cold-pressed golden pineapple, organic sriracha spice & ginger heat.',
+    category: 'elixir',
+    price: 12.00,
+    rating: 4.9,
+    reviewsCount: 142,
+    badge: 'BEST SELLER',
+    specs: {
+      protein: '20g Clean Whey',
+      caffeine: '100mg Natural Energy',
+      calories: 120,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Fresh Golden Pineapple', 'Habanero Peppers', 'Organic Tomato Puree',
+      'Sriracha Spice Blend', 'Organic Apple Cider Vinegar', 'Monk Fruit Extract'
+    ],
+    nutrition: {
+      potassium: '245mg',
+      calcium: '500mg',
+      vitaminA: '176mcg',
+      vitaminD: '5mcg',
+      iron: '1mg'
+    },
+    pairing: 'Post-Workout, Cleanse Fuel, Energy Kick',
+    image: '🍍 🌶️ ⚡',
+    imageUrl: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'crushed-habanero-garlic',
+    name: 'Habanero Ginger Nitro',
+    subtext: 'Cold-pressed green apples, habanero, roasted ginger & lemon.',
+    category: 'elixir',
+    price: 12.00,
+    rating: 5.0,
+    reviewsCount: 198,
+    badge: 'CHEF FAVORITE',
+    specs: {
+      protein: '20g Clean Whey',
+      caffeine: '120mg Natural Energy',
+      calories: 110,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Fresh Habanero Peppers', 'Roasted Garlic & Ginger', 'Green Apple Puree',
+      'Smoked Paprika', 'Cayenne Pepper', 'Pink Himalayan Salt'
+    ],
+    nutrition: {
+      potassium: '280mg',
+      calcium: '480mg',
+      vitaminA: '190mcg',
+      vitaminD: '5mcg',
+      iron: '1.2mg'
+    },
+    pairing: 'Pre-Workout Ignition, Metabolism Boost',
+    image: '🌶️ 🧄 🔥',
+    imageUrl: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'crushed-cherry-garlic',
+    name: 'Dark Cherry Adaptogen',
+    subtext: 'Tart cherries, roasted garlic, aged balsamic & ashwagandha.',
+    category: 'elixir',
+    price: 14.00,
+    rating: 4.8,
+    reviewsCount: 116,
+    badge: 'AWARD WINNER',
+    specs: {
+      protein: '20g Clean Whey',
+      caffeine: '90mg Natural Energy',
+      calories: 125,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Dark Sweet Cherries', 'Roasted Garlic Cloves', 'Organic Tomato',
+      'Aged Balsamic Vinegar', 'Ashwagandha Extract', 'Sea Salt'
+    ],
+    nutrition: {
+      potassium: '260mg',
+      calcium: '510mg',
+      vitaminA: '165mcg',
+      vitaminD: '5mcg',
+      iron: '1.1mg'
+    },
+    pairing: 'Nighttime Muscle Recovery, Deep Sleep',
+    image: '🍒 🧄 🍷',
+    imageUrl: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'max-chocolate-milkshake',
+    name: 'Max Cacao Protein Shake',
+    subtext: 'Rich Dutch Cacao, 25g grass-fed whey & organic espresso.',
+    category: 'shake',
+    price: 14.00,
+    rating: 4.9,
+    reviewsCount: 230,
+    badge: 'FAN FAVORITE',
+    specs: {
+      protein: '25g Grass-Fed Whey',
+      caffeine: '130mg Organic Espresso',
+      calories: 140,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Lactose-Free Ultra-Filtered Milk', 'Dutch Process Cacao', 'Grass-Fed Whey Isolate',
+      'Organic Coffee Extract', 'Monk Fruit', 'Sea Salt'
+    ],
+    nutrition: {
+      potassium: '310mg',
+      calcium: '650mg',
+      vitaminA: '200mcg',
+      vitaminD: '6mcg',
+      iron: '1.8mg'
+    },
+    pairing: 'Post-Workout Power, Mid-day Energy Boost',
+    image: '🍫 🥛 ⚡',
+    imageUrl: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'strawberry-milk-shake',
+    name: 'Wild Strawberry Matcha',
+    subtext: 'Real farm strawberry, ceremonial matcha & clean whey protein.',
+    category: 'shake',
+    price: 13.00,
+    rating: 4.9,
+    reviewsCount: 174,
+    badge: 'TRENDING',
+    specs: {
+      protein: '20g Clean Whey',
+      caffeine: '100mg Green Tea Extract',
+      calories: 125,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Ripe Farm Strawberries', 'Ceremonial Grade Matcha', 'Lactose-Free Milk',
+      'Whey Protein Isolate', 'Organic Vanilla Bean', 'Pink Himalayan Salt'
+    ],
+    nutrition: {
+      potassium: '250mg',
+      calcium: '520mg',
+      vitaminA: '180mcg',
+      vitaminD: '5mcg',
+      iron: '1.0mg'
+    },
+    pairing: 'Morning Cardio Run, Pre-workout Warmup',
+    image: '🍓 🥛 ✨',
+    imageUrl: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'vanilla-milkshake-elixir',
+    name: 'Madagascar Vanilla Recover',
+    subtext: 'Madagascar vanilla pod, MCT oil & sea minerals for lean muscle.',
+    category: 'shake',
+    price: 13.00,
+    rating: 4.8,
+    reviewsCount: 155,
+    badge: 'NEW',
+    specs: {
+      protein: '22g Clean Whey',
+      caffeine: '100mg Natural Energy',
+      calories: 130,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Madagascar Vanilla Pods', 'Filtered Milk (Lactose Free)', 'Whey Isolate',
+      'MCT Oil', 'Natural Sea Minerals'
+    ],
+    nutrition: {
+      potassium: '240mg',
+      calcium: '540mg',
+      vitaminA: '170mcg',
+      vitaminD: '5mcg',
+      iron: '0.9mg'
+    },
+    pairing: 'Post-Lift Recovery, Daily Protein Fuel',
+    image: '🍦 🥛 ⚡',
+    imageUrl: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  }
+];

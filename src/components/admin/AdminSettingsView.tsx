@@ -1,0 +1,158 @@
+import React, { useState } from 'react';
+import { Settings, Store, CreditCard, Bell, Key, Save, Check, Globe } from 'lucide-react';
+
+export const AdminSettingsView: React.FC = () => {
+  const [storeName, setStoreName] = useState('Fitness Juice Bar SF');
+  const [currency, setCurrency] = useState('USD ($)');
+  const [taxRate, setTaxRate] = useState('8.5');
+  const [freeShippingMin, setFreeShippingMin] = useState('75.00');
+  const [emailNotifications, setEmailNotifications] = useState(true);
+  const [smsLowStockAlerts, setSmsLowStockAlerts] = useState(true);
+
+  const [savedToast, setSavedToast] = useState(false);
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavedToast(true);
+    setTimeout(() => setSavedToast(false), 3000);
+  };
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      {/* Header */}
+      <div className="bg-white rounded-[28px] p-6 shadow-[0_4px_25px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <div>
+          <div className="flex items-center gap-2">
+            <h2 className="font-serif text-2xl font-bold text-slate-900">
+              Store General Settings & Configurations
+            </h2>
+            <span className="bg-slate-100 text-slate-800 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full">
+              GLOBAL CONFIG
+            </span>
+          </div>
+          <p className="text-xs text-slate-500 mt-1">
+            Configure store metadata, tax calculations, shipping thresholds, and admin alert settings.
+          </p>
+        </div>
+
+        <button
+          onClick={handleSave}
+          className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 rounded-full flex items-center gap-2 shadow-md transition-all cursor-pointer"
+        >
+          {savedToast ? <Check className="w-4 h-4" /> : <Save className="w-4 h-4" />}
+          <span>{savedToast ? 'Settings Saved!' : 'Save Store Config'}</span>
+        </button>
+      </div>
+
+      <form onSubmit={handleSave} className="grid grid-cols-1 lg:grid-cols-12 gap-6 text-xs">
+        {/* Store Profile */}
+        <div className="lg:col-span-6 bg-white rounded-[28px] p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4">
+          <h3 className="font-serif text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+            <Store className="w-4 h-4 text-emerald-600" />
+            <span>Store Profile & Financials</span>
+          </h3>
+
+          <div>
+            <label className="block text-slate-700 font-bold mb-1">Store Display Name</label>
+            <input
+              type="text"
+              value={storeName}
+              onChange={(e) => setStoreName(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <label className="block text-slate-700 font-bold mb-1">Store Currency</label>
+              <select
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500"
+              >
+                <option value="USD ($)">USD ($)</option>
+                <option value="EUR (€)">EUR (€)</option>
+                <option value="GBP (£)">GBP (£)</option>
+              </select>
+            </div>
+
+            <div>
+              <label className="block text-slate-700 font-bold mb-1">Sales Tax (%)</label>
+              <input
+                type="number"
+                step="0.1"
+                value={taxRate}
+                onChange={(e) => setTaxRate(e.target.value)}
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-slate-700 font-bold mb-1">Free Shipping Threshold ($ USD)</label>
+            <input
+              type="number"
+              value={freeShippingMin}
+              onChange={(e) => setFreeShippingMin(e.target.value)}
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500 font-mono"
+            />
+          </div>
+        </div>
+
+        {/* Notifications & API Keys */}
+        <div className="lg:col-span-6 bg-white rounded-[28px] p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4">
+          <h3 className="font-serif text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
+            <Bell className="w-4 h-4 text-emerald-600" />
+            <span>Automated Alerts & Integrations</span>
+          </h3>
+
+          <div className="space-y-3">
+            <label className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div>
+                <span className="font-bold text-slate-900 block">Email Order Notifications</span>
+                <span className="text-slate-500 text-[11px]">Send automated receipt emails to customers</span>
+              </div>
+              <input
+                type="checkbox"
+                checked={emailNotifications}
+                onChange={(e) => setEmailNotifications(e.target.checked)}
+                className="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+              />
+            </label>
+
+            <label className="flex items-center justify-between p-3 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
+              <div>
+                <span className="font-bold text-slate-900 block">SMS Low-Stock Alerts</span>
+                <span className="text-slate-500 text-[11px]">Alert kitchen manager when inventory drops below 10 bottles</span>
+              </div>
+              <input
+                type="checkbox"
+                checked={smsLowStockAlerts}
+                onChange={(e) => setSmsLowStockAlerts(e.target.checked)}
+                className="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
+              />
+            </label>
+          </div>
+
+          <div className="pt-2 border-t border-slate-100">
+            <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
+              <Key className="w-4 h-4 text-slate-400" />
+              <span>API Integration Keys</span>
+            </h4>
+            <div className="space-y-2 font-mono text-[11px]">
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
+                <span>Supabase Anon Public Key:</span>
+                <span className="font-bold text-slate-900">sb_pub_9841...8290</span>
+              </div>
+              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
+                <span>Stripe Live Publishable Key:</span>
+                <span className="font-bold text-slate-900">pk_live_4920...1249</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  );
+};
+export default AdminSettingsView;
