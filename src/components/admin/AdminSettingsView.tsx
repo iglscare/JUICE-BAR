@@ -142,11 +142,11 @@ export const AdminSettingsView: React.FC = () => {
             <div className="space-y-2 font-mono text-[11px]">
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
                 <span>Supabase Anon Public Key:</span>
-                <span className="font-bold text-slate-900">sb_pub_9841...8290</span>
+                <span className="font-bold text-slate-900">•••••••••••••••• (VITE_SUPABASE_KEY)</span>
               </div>
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
                 <span>Stripe Live Publishable Key:</span>
-                <span className="font-bold text-slate-900">pk_live_4920...1249</span>
+                <span className="font-bold text-slate-900">•••••••••••••••• (VITE_STRIPE_KEY)</span>
               </div>
             </div>
           </div>
