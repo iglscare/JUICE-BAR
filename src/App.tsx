@@ -290,28 +290,6 @@ export const App: React.FC = () => {
       {/* Fixed Bottom Nav */}
       <BottomNav onOpenBooking={handleOpenCart} />
 
-      {/* Floating Mode Switcher Dock */}
-      <div className="fixed bottom-3 left-3 z-50 flex items-center gap-2 bg-[#051A24]/95 backdrop-blur-md p-2 rounded-full border border-slate-700 shadow-2xl text-white text-xs font-mono">
-        <button
-          onClick={() => {
-            initTableSession(6);
-            window.location.hash = 'table/6';
-          }}
-          className="px-3.5 py-1.5 bg-emerald-500 text-[#051A24] font-bold rounded-full transition-all flex items-center gap-1.5 cursor-pointer shadow-sm hover:bg-emerald-400"
-        >
-          <QrCode className="w-3.5 h-3.5" />
-          <span>QR Scanned (Table #6)</span>
-        </button>
-
-        <button
-          onClick={() => setAppMode('kitchen')}
-          className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-[#051A24] font-bold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
-        >
-          <ChefHat className="w-3.5 h-3.5" />
-          <span>Kitchen KDS</span>
-        </button>
-      </div>
-
       {/* Modals & Drawers */}
       <Suspense fallback={null}>
         {isLoginOpen && (
