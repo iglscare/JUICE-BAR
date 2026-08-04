@@ -6,7 +6,7 @@ interface Monster3DCanProps {
   className?: string;
 }
 
-export const Monster3DCan: React.FC<Monster3DCanProps> = ({ className = '' }) => {
+export const Monster3DCanComponent: React.FC<Monster3DCanProps> = ({ className = '' }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
 
@@ -23,13 +23,14 @@ export const Monster3DCan: React.FC<Monster3DCanProps> = ({ className = '' }) =>
     camera.position.set(0, 0, 6.2);
 
     // 2. WebGL Renderer
+    // 2. WebGL Renderer
     const renderer = new THREE.WebGLRenderer({
       alpha: true,
       antialias: true,
       powerPreference: 'high-performance',
     });
     renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.35;
 
@@ -175,6 +176,9 @@ export const Monster3DCan: React.FC<Monster3DCanProps> = ({ className = '' }) =>
       if (container && renderer.domElement) {
         container.removeChild(renderer.domElement);
       }
+      texture.dispose();
+      fallbackGeo.dispose();
+      fallbackMat.dispose();
       scene.clear();
       renderer.dispose();
     };
@@ -193,4 +197,6 @@ export const Monster3DCan: React.FC<Monster3DCanProps> = ({ className = '' }) =>
     </div>
   );
 };
+
+export const Monster3DCan = React.memo(Monster3DCanComponent);
 export default Monster3DCan;

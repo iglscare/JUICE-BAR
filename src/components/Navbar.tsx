@@ -13,7 +13,7 @@ interface NavbarProps {
   onLogout: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
+export const NavbarComponent: React.FC<NavbarProps> = ({
   cartCount,
   onOpenCart,
   onOpenLogin,
@@ -45,13 +45,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           <a href="#reviews" className="hover:text-emerald-600 transition-colors">
             Reviews
           </a>
-          <button
-            onClick={onOpenAdmin}
-            className="text-black font-semibold flex items-center gap-1.5 hover:text-emerald-600 transition-colors cursor-pointer bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-full text-xs"
-          >
-            <Shield className="w-3.5 h-3.5 text-emerald-600" />
-            <span>Admin Portal</span>
-          </button>
         </nav>
 
         {/* Right Actions */}
@@ -174,4 +167,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
+
+export const Navbar = React.memo(NavbarComponent);
 export default Navbar;

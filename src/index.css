@@ -22,11 +22,17 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: 'PP Neue Montreal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     background-color: #ffffff;
     color: #051A24;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
@@ -44,6 +50,7 @@
 .animate-fade-in-up {
   animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   opacity: 0;
+  will-change: opacity, transform;
 }
 
 /* Custom button shadow styles exact to specification */
@@ -69,14 +76,16 @@
 
 /* Marquee animation timing */
 @keyframes marquee {
-  0% { transform: translateX(0%); }
-  100% { transform: translateX(-50%); }
+  0% { transform: translate3d(0%, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
 }
 
 .animate-marquee-track {
   display: flex;
   width: max-content;
   animation: marquee 10s linear infinite;
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 @media (min-width: 768px) {

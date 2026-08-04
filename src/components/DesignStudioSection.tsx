@@ -6,7 +6,7 @@ interface DesignStudioSectionProps {
   onOpenBooking?: () => void;
 }
 
-export const DesignStudioSection: React.FC<DesignStudioSectionProps> = ({ onOpenBooking }) => {
+export const DesignStudioSectionComponent: React.FC<DesignStudioSectionProps> = ({ onOpenBooking }) => {
   const { ref: sectionRef, isInView } = useInViewAnimation<HTMLDivElement>();
   const [activeTab, setActiveTab] = useState<'craft' | 'macros' | 'packaging'>('craft');
 
@@ -215,6 +215,8 @@ export const DesignStudioSection: React.FC<DesignStudioSectionProps> = ({ onOpen
                     e.currentTarget.src = '/cold_press_elixir.png';
                   }}
                   className="w-full h-full object-cover"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                 <div className="absolute bottom-4 left-4 right-4 text-xs text-white/90 font-medium flex items-center justify-between">
@@ -234,4 +236,5 @@ export const DesignStudioSection: React.FC<DesignStudioSectionProps> = ({ onOpen
   );
 };
 
+export const DesignStudioSection = React.memo(DesignStudioSectionComponent);
 export default DesignStudioSection;

@@ -11,7 +11,7 @@ export interface ButtonProps {
   type?: 'button' | 'submit' | 'reset';
 }
 
-export const Button: React.FC<ButtonProps> = ({
+export const ButtonComponent: React.FC<ButtonProps> = ({
   children,
   variant = 'primary',
   href,
@@ -46,4 +46,6 @@ export const Button: React.FC<ButtonProps> = ({
     </button>
   );
 };
+
+export const Button = React.memo(ButtonComponent);
 export default Button;

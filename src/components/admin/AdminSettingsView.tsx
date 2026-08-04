@@ -2,10 +2,13 @@ import React, { useState } from 'react';
 import { Settings, Store, CreditCard, Bell, Key, Save, Check, Globe } from 'lucide-react';
 
 export const AdminSettingsView: React.FC = () => {
-  const [storeName, setStoreName] = useState('Fitness Juice Bar SF');
-  const [currency, setCurrency] = useState('USD ($)');
-  const [taxRate, setTaxRate] = useState('8.5');
-  const [freeShippingMin, setFreeShippingMin] = useState('75.00');
+  const [storeName, setStoreName] = useState('Fitness Juice Bar India');
+  const [currency, setCurrency] = useState('INR (₹)');
+  const [taxRate, setTaxRate] = useState('5.0');
+  const [freeShippingMin, setFreeShippingMin] = useState('499.00');
+  const [qrBaseUrl, setQrBaseUrl] = useState(() => {
+    return localStorage.getItem('fjb_qr_base_url') || 'https://fitnessjuicebar.com';
+  });
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [smsLowStockAlerts, setSmsLowStockAlerts] = useState(true);
 
@@ -13,6 +16,7 @@ export const AdminSettingsView: React.FC = () => {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
+    localStorage.setItem('fjb_qr_base_url', qrBaseUrl.trim().replace(/\/+$/, ''));
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 3000);
   };
@@ -31,7 +35,7 @@ export const AdminSettingsView: React.FC = () => {
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Configure store metadata, tax calculations, shipping thresholds, and admin alert settings.
+            Configure store metadata, QR Base URL, tax calculations, shipping thresholds, and alert settings.
           </p>
         </div>
 
@@ -49,7 +53,7 @@ export const AdminSettingsView: React.FC = () => {
         <div className="lg:col-span-6 bg-white rounded-[28px] p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4">
           <h3 className="font-serif text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
             <Store className="w-4 h-4 text-emerald-600" />
-            <span>Store Profile & Financials</span>
+            <span>Store Profile & QR Base URL</span>
           </h3>
 
           <div>
@@ -62,14 +66,26 @@ export const AdminSettingsView: React.FC = () => {
             />
           </div>
 
+          <div>
+            <label className="block text-slate-700 font-bold mb-1">Website Base URL (for QR Table System)</label>
+            <input
+              type="text"
+              value={qrBaseUrl}
+              onChange={(e) => setQrBaseUrl(e.target.value)}
+              placeholder="https://fitnessjuicebar.com"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold font-mono focus:outline-none focus:border-emerald-500"
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="block text-slate-700 font-bold mb-1">Store Currency</label>
               <select
                 value={currency}
                 onChange={(e) => setCurrency(e.target.value)}
-                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500"
+                className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2 text-slate-900 font-bold focus:outline-none focus:border-emerald-500 cursor-pointer"
               >
+                <option value="INR (₹)">INR (₹)</option>
                 <option value="USD ($)">USD ($)</option>
                 <option value="EUR (€)">EUR (€)</option>
                 <option value="GBP (£)">GBP (£)</option>
@@ -89,7 +105,7 @@ export const AdminSettingsView: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-slate-700 font-bold mb-1">Free Shipping Threshold ($ USD)</label>
+            <label className="block text-slate-700 font-bold mb-1">Free Shipping Threshold (₹ INR)</label>
             <input
               type="number"
               value={freeShippingMin}

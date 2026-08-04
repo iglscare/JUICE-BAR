@@ -9,7 +9,7 @@ interface ProductsCatalogProps {
   onAddToCart: (product: Product) => void;
 }
 
-export const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
+export const ProductsCatalogComponent: React.FC<ProductsCatalogProps> = ({
   products,
   onAddToCart,
 }) => {
@@ -92,6 +92,7 @@ export const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
                     }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                     loading="lazy"
+                    decoding="async"
                   />
                 </div>
 
@@ -171,6 +172,7 @@ export const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
                   e.currentTarget.src = 'https://images.unsplash.com/photo-1622597467836-f3285f2131b7?auto=format&fit=crop&w=800&q=80';
                 }}
                 className="w-full md:w-1/2 h-64 md:h-auto object-cover rounded-2xl shadow-md"
+                decoding="async"
               />
 
               <div className="flex-1 flex flex-col justify-between">
@@ -244,4 +246,6 @@ export const ProductsCatalog: React.FC<ProductsCatalogProps> = ({
     </section>
   );
 };
+
+export const ProductsCatalog = React.memo(ProductsCatalogComponent);
 export default ProductsCatalog;

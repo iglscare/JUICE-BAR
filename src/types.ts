@@ -79,10 +79,12 @@ export interface Order {
 
 export interface QRTable {
   id: string;
-  tableNumber: string; // e.g. Table #01
+  tableNumber: string; // e.g. Table #01 or Table 1
+  slug: string; // e.g. table-1
+  qrUrl: string; // e.g. https://fitnessjuicebar.com/table/1
   qrToken: string; // e.g. fjb_table_01_token
   location: 'Indoor Main Dining' | 'Patio Garden' | 'Bar Counter' | 'VIP Lounge';
-  status: 'Occupied' | 'Available' | 'Reserved';
+  status: 'Occupied' | 'Available' | 'Reserved' | 'Active' | 'Disabled';
   activeOrderId?: string;
   scansToday: number;
 }

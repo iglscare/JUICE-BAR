@@ -9,7 +9,7 @@ interface HeroSectionProps {
   onOpenLogin?: () => void;
 }
 
-export const HeroSection: React.FC<HeroSectionProps> = () => {
+export const HeroSectionComponent: React.FC<HeroSectionProps> = () => {
   const customEase = [0.16, 1, 0.3, 1] as const;
 
   // Scroll animations for 3D can wrapper
@@ -166,4 +166,5 @@ export const HeroSection: React.FC<HeroSectionProps> = () => {
   );
 };
 
+export const HeroSection = React.memo(HeroSectionComponent);
 export default HeroSection;
