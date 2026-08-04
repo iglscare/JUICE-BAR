@@ -11,6 +11,7 @@ interface NavbarProps {
   onOpenAdmin: () => void;
   currentUser: User | null;
   onLogout: () => void;
+  tableId?: number | null;
 }
 
 export const NavbarComponent: React.FC<NavbarProps> = ({
@@ -20,6 +21,7 @@ export const NavbarComponent: React.FC<NavbarProps> = ({
   onOpenAdmin,
   currentUser,
   onLogout,
+  tableId,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
 
@@ -27,9 +29,17 @@ export const NavbarComponent: React.FC<NavbarProps> = ({
     <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
       <div className="max-w-[1320px] mx-auto px-6 h-20 md:h-24 flex items-center justify-between">
         {/* Official Enlarged Circular Brand Logo */}
-        <a href="#" className="flex items-center group py-2">
-          <FitnessLogo size="md" />
-        </a>
+        <div className="flex items-center gap-4">
+          <a href="#" className="flex items-center group py-2">
+            <FitnessLogo size="md" />
+          </a>
+          {tableId && (
+            <div className="hidden sm:inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-900 border border-emerald-200/80 px-3.5 py-1.5 rounded-full text-xs font-bold font-mono">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Table #{tableId} Assigned</span>
+            </div>
+          )}
+        </div>
 
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-8 text-sm font-semibold text-[#051A24]">

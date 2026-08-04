@@ -21,7 +21,7 @@ import { KitchenAdminPanel } from './components/qr/KitchenAdminPanel';
 
 import { PRODUCTS_DATA } from './data/products';
 import { Product, CartItem, User } from './types';
-import { QrCode, ChefHat, Store } from 'lucide-react';
+import { QrCode, ChefHat, Store, Sparkles, CheckCircle2 } from 'lucide-react';
 
 // Lazy loading heavy admin pages
 const LoginModal = lazy(() => import('./components/LoginModal'));
@@ -44,8 +44,8 @@ const marqueeJuiceImages = [
 const duplicatedMarqueeImages = [...marqueeJuiceImages, ...marqueeJuiceImages];
 
 export const App: React.FC = () => {
-  // Navigation / Mode State: 'qr' for QR Digital Ordering, 'store' for main website, 'admin' for management
-  const [appMode, setAppMode] = useState<'qr' | 'store' | 'admin'>('qr');
+  // Navigation / Mode State: 'store' by default (Main Website Window)
+  const [appMode, setAppMode] = useState<'store' | 'qr_catalog' | 'kitchen' | 'admin'>('store');
 
   // QR Session Store
   const {
@@ -53,6 +53,9 @@ export const App: React.FC = () => {
     setActiveView,
     initTableSession,
     tableId,
+    sessionToken,
+    activeOrder,
+    showReadyNotification,
   } = useTableSessionStore();
 
   // Automatic Table ID Extraction from URL or Hash e.g. /table/6 or #table/6
@@ -67,12 +70,11 @@ export const App: React.FC = () => {
       if (tableMatch && tableMatch[1]) {
         const parsedId = parseInt(tableMatch[1], 10);
         initTableSession(parsedId);
-        setAppMode('qr');
+        setAppMode('store'); // Set Main Website as default window after QR scan!
       } else if (hash === '#admin' || path === '/admin') {
         setAppMode('admin');
-      } else if (hash === '#kitchen') {
-        setAppMode('qr');
-        setActiveView('kitchen');
+      } else if (hash === '#kitchen' || path === '/kitchen') {
+        setAppMode('kitchen');
       }
     };
 
@@ -83,7 +85,7 @@ export const App: React.FC = () => {
       window.removeEventListener('hashchange', handleLocationCheck);
       window.removeEventListener('popstate', handleLocationCheck);
     };
-  }, [initTableSession, setActiveView]);
+  }, [initTableSession]);
 
   // Main website store state
   const [products, setProducts] = useState<Product[]>(PRODUCTS_DATA);
@@ -163,7 +165,7 @@ export const App: React.FC = () => {
   if (appMode === 'admin') {
     return (
       <Suspense fallback={
-        <div className="min-h-screen flex items-center justify-center bg-[#051A24] text-white">
+        <div className="min-h-screen flex items-center justify-center bg-[#051A24] text-[#051A24]">
           <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
         </div>
       }>
@@ -180,11 +182,15 @@ export const App: React.FC = () => {
     );
   }
 
-  // 2. RENDER QR DIGITAL ORDERING EXPERIENCE (Zero-Friction Table Ordering)
-  if (appMode === 'qr') {
+  // 2. RENDER KITCHEN ADMIN DISPLAY IF MODE IS KITCHEN
+  if (appMode === 'kitchen') {
+    return <KitchenAdminPanel />;
+  }
+
+  // 3. RENDER QR APPS (Catalog / Tracker) IF USER SWITCHES VIEW
+  if (appMode === 'qr_catalog') {
     return (
       <div className="min-h-screen bg-slate-50 relative font-sans">
-        {/* Render View depending on activeView */}
         {activeView === 'landing' && <TableLandingView />}
         {activeView === 'menu' && (
           <>
@@ -193,50 +199,35 @@ export const App: React.FC = () => {
           </>
         )}
         {activeView === 'status' && <OrderStatusView />}
-        {activeView === 'kitchen' && <KitchenAdminPanel />}
-
-        {/* Quick Demo Switcher Dock at bottom left */}
-        <div className="fixed bottom-3 left-3 z-50 flex items-center gap-2 bg-[#051A24]/90 backdrop-blur-md p-2 rounded-full border border-slate-700 shadow-2xl text-white text-xs font-mono">
-          <button
-            onClick={() => setActiveView('landing')}
-            className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeView === 'landing' || activeView === 'menu' || activeView === 'status'
-                ? 'bg-emerald-500 text-[#051A24] font-bold'
-                : 'hover:bg-slate-800 text-slate-300'
-            }`}
-          >
-            <QrCode className="w-3.5 h-3.5" />
-            <span>Table #{tableId} QR</span>
-          </button>
-
-          <button
-            onClick={() => setActiveView('kitchen')}
-            className={`px-3 py-1.5 rounded-full transition-all flex items-center gap-1.5 cursor-pointer ${
-              activeView === 'kitchen'
-                ? 'bg-amber-400 text-[#051A24] font-bold'
-                : 'hover:bg-slate-800 text-slate-300'
-            }`}
-          >
-            <ChefHat className="w-3.5 h-3.5" />
-            <span>Kitchen KDS</span>
-          </button>
-
-          <button
-            onClick={() => setAppMode('store')}
-            className="px-3 py-1.5 rounded-full hover:bg-slate-800 text-slate-300 transition-all flex items-center gap-1.5 cursor-pointer border-l border-slate-700 ml-1"
-          >
-            <Store className="w-3.5 h-3.5 text-emerald-400" />
-            <span className="hidden sm:inline">Website Home</span>
-          </button>
-        </div>
       </div>
     );
   }
 
-  // 3. RENDER MAIN BRAND WEBSITE
+  // 4. RENDER DEFAULT MAIN BRAND WEBSITE (HERO + 3D CAN + PRODUCTS + FOOTER)
   return (
     <div className="min-h-screen bg-white text-[#051A24] font-sans selection:bg-[#051A24] selection:text-white relative">
-      {/* Navigation Header */}
+      {/* Top Banner when QR Table is Assigned */}
+      {tableId && (
+        <div className="bg-[#051A24] text-white text-xs font-semibold py-2.5 px-4 text-center flex items-center justify-center gap-2 border-b border-slate-800 shadow-md">
+          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+          <span>
+            Table #{tableId} Assigned Automatically • Direct Self-Service • Session: {sessionToken}
+          </span>
+          {activeOrder && (
+            <button
+              onClick={() => {
+                setAppMode('qr_catalog');
+                setActiveView('status');
+              }}
+              className="ml-3 bg-amber-400 hover:bg-amber-300 text-[#051A24] font-extrabold px-3 py-0.5 rounded-full text-[11px] transition-colors"
+            >
+              Track Order #{activeOrder.id} →
+            </button>
+          )}
+        </div>
+      )}
+
+      {/* Navigation Header with Table Badge */}
       <Navbar
         cartCount={cartCount}
         onOpenCart={handleOpenCart}
@@ -244,6 +235,7 @@ export const App: React.FC = () => {
         onOpenAdmin={() => setAppMode('admin')}
         currentUser={currentUser}
         onLogout={handleLogout}
+        tableId={tableId}
       />
 
       {/* Hero Section */}
@@ -298,17 +290,25 @@ export const App: React.FC = () => {
       {/* Fixed Bottom Nav */}
       <BottomNav onOpenBooking={handleOpenCart} />
 
-      {/* Floating Mode Dock for instant QR testing */}
-      <div className="fixed bottom-3 left-3 z-50 flex items-center gap-2 bg-[#051A24]/90 backdrop-blur-md p-2 rounded-full border border-slate-700 shadow-2xl text-white text-xs font-mono">
+      {/* Floating Mode Switcher Dock */}
+      <div className="fixed bottom-3 left-3 z-50 flex items-center gap-2 bg-[#051A24]/95 backdrop-blur-md p-2 rounded-full border border-slate-700 shadow-2xl text-white text-xs font-mono">
         <button
           onClick={() => {
-            setAppMode('qr');
-            setActiveView('landing');
+            initTableSession(6);
+            window.location.hash = 'table/6';
           }}
           className="px-3.5 py-1.5 bg-emerald-500 text-[#051A24] font-bold rounded-full transition-all flex items-center gap-1.5 cursor-pointer shadow-sm hover:bg-emerald-400"
         >
           <QrCode className="w-3.5 h-3.5" />
-          <span>Launch QR Digital Ordering (Table #6)</span>
+          <span>QR Scanned (Table #6)</span>
+        </button>
+
+        <button
+          onClick={() => setAppMode('kitchen')}
+          className="px-3 py-1.5 bg-amber-400 hover:bg-amber-300 text-[#051A24] font-bold rounded-full transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <ChefHat className="w-3.5 h-3.5" />
+          <span>Kitchen KDS</span>
         </button>
       </div>
 
