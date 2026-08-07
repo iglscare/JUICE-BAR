@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Settings, Store, CreditCard, Bell, Key, Save, Check, Globe } from 'lucide-react';
+import { Settings, Store, CreditCard, Bell, Save, Check, Globe } from 'lucide-react';
 
 export const AdminSettingsView: React.FC = () => {
   const [storeName, setStoreName] = useState('Fitness Juice Bar India');
@@ -55,6 +55,29 @@ export const AdminSettingsView: React.FC = () => {
             <Store className="w-4 h-4 text-emerald-600" />
             <span>Store Profile & QR Base URL</span>
           </h3>
+
+          <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-between">
+            <div>
+              <span className="font-bold text-slate-900 block text-xs">Store Live Ordering Status</span>
+              <span className="text-[11px] text-slate-500">Enable or pause customer online & QR table orders</span>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                const current = localStorage.getItem('fjb_is_store_open') !== 'false';
+                localStorage.setItem('fjb_is_store_open', String(!current));
+                window.dispatchEvent(new Event('storage'));
+              }}
+              className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+                (localStorage.getItem('fjb_is_store_open') !== 'false')
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'bg-rose-600 text-white shadow-sm animate-pulse'
+              }`}
+            >
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+              <span>{(localStorage.getItem('fjb_is_store_open') !== 'false') ? 'OPEN' : 'CLOSED'}</span>
+            </button>
+          </div>
 
           <div>
             <label className="block text-slate-700 font-bold mb-1">Store Display Name</label>
@@ -115,7 +138,7 @@ export const AdminSettingsView: React.FC = () => {
           </div>
         </div>
 
-        {/* Notifications & API Keys */}
+        {/* Notifications */}
         <div className="lg:col-span-6 bg-white rounded-[28px] p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-4">
           <h3 className="font-serif text-lg font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
             <Bell className="w-4 h-4 text-emerald-600" />
@@ -148,23 +171,6 @@ export const AdminSettingsView: React.FC = () => {
                 className="w-4 h-4 accent-emerald-600 rounded cursor-pointer"
               />
             </label>
-          </div>
-
-          <div className="pt-2 border-t border-slate-100">
-            <h4 className="font-bold text-slate-900 mb-2 flex items-center gap-1.5">
-              <Key className="w-4 h-4 text-slate-400" />
-              <span>API Integration Keys</span>
-            </h4>
-            <div className="space-y-2 font-mono text-[11px]">
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
-                <span>Supabase Anon Public Key:</span>
-                <span className="font-bold text-slate-900">•••••••••••••••• (VITE_SUPABASE_KEY)</span>
-              </div>
-              <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 flex justify-between items-center text-slate-600">
-                <span>Stripe Live Publishable Key:</span>
-                <span className="font-bold text-slate-900">•••••••••••••••• (VITE_STRIPE_KEY)</span>
-              </div>
-            </div>
           </div>
         </div>
       </form>

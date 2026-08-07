@@ -60,16 +60,41 @@
   margin-bottom: 16px;
 }
 
-.hero-black-dot {
-  width: 7px;
-  height: 7px;
+.hero-status-dot {
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #000000;
+  display: inline-block;
+  transition: all 0.3s ease;
+}
+
+.hero-dot-open {
+  background: #10b981;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.6);
+  animation: hero-pulse-green 2s infinite;
+}
+
+.hero-dot-closed {
+  background: #ef4444;
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.6);
+  animation: hero-pulse-red 2s infinite;
+}
+
+@keyframes hero-pulse-green {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+@keyframes hero-pulse-red {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
 }
 
 .hero-subtitle-text {
   font-size: 13px;
-  color: rgba(0, 0, 0, 0.55);
+  color: rgba(0, 0, 0, 0.65);
   font-weight: 500;
 }
 

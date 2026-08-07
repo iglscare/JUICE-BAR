@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { Navbar } from './Navbar';
 import { AdminSidebar } from './admin/AdminSidebar';
 import { AdminHeader } from './admin/AdminHeader';
 import { AdminDashboardView } from './admin/AdminDashboardView';
@@ -42,6 +41,16 @@ import {
   INITIAL_REVIEWS,
 } from '../data/adminMockData';
 import { AnimatePresence, motion } from 'framer-motion';
+import {
+  fetchOrdersFromSupabase,
+  updateOrderStatusInSupabase,
+  fetchQRTablesFromSupabase,
+  fetchCouponsFromSupabase,
+  fetchReviewsFromSupabase,
+  fetchCustomersFromSupabase,
+  fetchStaffMembersFromSupabase,
+  addStaffMemberToSupabase,
+} from '../lib/supabaseDataService';
 
 interface AdminPageProps {
   products: Product[];
@@ -51,6 +60,8 @@ interface AdminPageProps {
   onReturnToStore: () => void;
   currentUser: User | null;
   onLogout: () => void;
+  isStoreOpen?: boolean;
+  onToggleStoreStatus?: () => void;
 }
 
 export const AdminPage: React.FC<AdminPageProps> = ({
@@ -61,6 +72,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   onReturnToStore,
   currentUser,
   onLogout,
+  isStoreOpen = true,
+  onToggleStoreStatus,
 }) => {
   // Navigation
   const [activeTab, setActiveTab] = useState<string>('dashboard');
@@ -115,6 +128,34 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setLocalProducts(initialProducts);
   }, [initialProducts]);
 
+  // Load live Supabase data for all Admin entities
+  React.useEffect(() => {
+    let isMounted = true;
+    async function loadAdminData() {
+      const [ordRes, tblRes, cpnRes, revRes, custRes, stfRes] = await Promise.all([
+        fetchOrdersFromSupabase(),
+        fetchQRTablesFromSupabase(),
+        fetchCouponsFromSupabase(),
+        fetchReviewsFromSupabase(),
+        fetchCustomersFromSupabase(),
+        fetchStaffMembersFromSupabase(),
+      ]);
+
+      if (isMounted) {
+        setOrders(ordRes.data);
+        setQrTables(tblRes.data);
+        setCoupons(cpnRes.data);
+        setReviews(revRes.data);
+        setCustomers(custRes.data);
+        setStaffMembers(stfRes.data);
+      }
+    }
+    loadAdminData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   // Product Operations
   const handleAddProduct = (newProduct: Product) => {
     setLocalProducts((prev) => [newProduct, ...prev]);
@@ -137,6 +178,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     setOrders((prev) =>
       prev.map((ord) => (ord.id === orderId ? { ...ord, status: newStatus } : ord))
     );
+    updateOrderStatusInSupabase(orderId, newStatus);
   };
 
   // QR Table Operations
@@ -207,6 +249,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Staff Operations
   const handleAddStaffMember = (staff: StaffMember) => {
     setStaffMembers((prev) => [...prev, staff]);
+    addStaffMemberToSupabase(staff);
   };
 
   const unreadCount = notifications.filter((n) => n.unread).length;
@@ -217,17 +260,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-sans selection:bg-emerald-400 selection:text-black flex flex-col relative">
-      {/* 1. STORE NAVBAR AT TOP */}
-      <Navbar
-        cartCount={0}
-        onOpenCart={() => {}}
-        onOpenLogin={() => {}}
-        onOpenAdmin={onReturnToStore}
-        currentUser={currentUser}
-        onLogout={onLogout}
-      />
-
-      {/* 2. ADMIN DASHBOARD WORKSPACE */}
+      {/* ADMIN DASHBOARD WORKSPACE */}
       <div className="flex-1 max-w-[1440px] w-full mx-auto p-4 sm:p-6 lg:p-8">
         {/* Sticky Glass Admin Header */}
         <AdminHeader
@@ -238,13 +271,21 @@ export const AdminPage: React.FC<AdminPageProps> = ({
           onToggleMobileSidebar={() => setIsMobileSidebarOpen(true)}
           currentUser={currentUser}
           unreadCount={unreadCount}
+          isStoreOpen={isStoreOpen}
+          onToggleStoreStatus={onToggleStoreStatus}
+          onLogout={onLogout}
         />
 
         {/* 2-Column Responsive Workspace Grid */}
         <div className="flex flex-col lg:flex-row items-start gap-8">
           {/* Left Desktop Sidebar Navigation */}
           <div className="hidden lg:block">
-            <AdminSidebar activeTab={activeTab} setActiveTab={setActiveTab} />
+            <AdminSidebar
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              onReturnToStore={onReturnToStore}
+              onLogout={onLogout}
+            />
           </div>
 
           {/* Mobile Sidebar Drawer Overlay */}
@@ -270,6 +311,8 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                     activeTab={activeTab}
                     setActiveTab={setActiveTab}
                     onCloseMobile={() => setIsMobileSidebarOpen(false)}
+                    onReturnToStore={onReturnToStore}
+                    onLogout={onLogout}
                   />
                 </motion.div>
               </div>
@@ -332,28 +375,6 @@ export const AdminPage: React.FC<AdminPageProps> = ({
               />
             )}
 
-            {activeTab === 'homepage_builder' && (
-              <AdminHomepageBuilderView
-                config={homepageConfig}
-                onUpdateConfig={(updated) => setHomepageConfig(updated)}
-                onReturnToStore={onReturnToStore}
-              />
-            )}
-
-            {activeTab === 'customers' && (
-              <AdminCustomersView
-                customers={customers}
-                onUpdateSubscriptionStatus={handleUpdateSubscriptionStatus}
-              />
-            )}
-
-            {activeTab === 'media_library' && (
-              <AdminMediaLibraryView
-                assets={mediaAssets}
-                onUploadAsset={handleUploadAsset}
-                onDeleteAsset={handleDeleteAsset}
-              />
-            )}
 
             {activeTab === 'analytics' && <AdminAnalyticsView />}
 

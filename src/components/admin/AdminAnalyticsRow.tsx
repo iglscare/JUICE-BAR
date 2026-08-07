@@ -50,24 +50,27 @@ export const AdminAnalyticsRow: React.FC = () => {
           </span>
         </div>
 
-        {/* Dual Chart SVG */}
-        <div className="w-full h-56 relative pt-4">
-          <svg className="w-full h-full overflow-visible" viewBox="0 0 400 160">
+        {/* Dual Chart SVG with perfectly aligned X-Axis */}
+        <div className="w-full h-52 relative pt-2">
+          <svg className="w-full h-full overflow-visible" viewBox="0 0 400 170">
             {/* Background Grid Lines */}
-            <line x1="0" y1="0" x2="400" y2="0" stroke="#F1F5F9" strokeDasharray="4 4" />
-            <line x1="0" y1="40" x2="400" y2="40" stroke="#F1F5F9" strokeDasharray="4 4" />
+            <line x1="0" y1="10" x2="400" y2="10" stroke="#F1F5F9" strokeDasharray="4 4" />
+            <line x1="0" y1="45" x2="400" y2="45" stroke="#F1F5F9" strokeDasharray="4 4" />
             <line x1="0" y1="80" x2="400" y2="80" stroke="#F1F5F9" strokeDasharray="4 4" />
-            <line x1="0" y1="120" x2="400" y2="120" stroke="#F1F5F9" strokeDasharray="4 4" />
+            <line x1="0" y1="115" x2="400" y2="115" stroke="#F1F5F9" strokeDasharray="4 4" />
+
+            {/* Baseline Divider Line */}
+            <line x1="0" y1="136" x2="400" y2="136" stroke="#F1F5F9" strokeWidth="1.5" />
 
             {/* Order Bars */}
             {orderBars.map((val, idx) => {
               const x = idx * 21 + 10;
-              const h = val * 1.3;
+              const h = val * 1.1;
               return (
                 <rect
                   key={idx}
                   x={x - 4}
-                  y={150 - h}
+                  y={135 - h}
                   width="8"
                   height={h}
                   rx="3"
@@ -78,7 +81,7 @@ export const AdminAnalyticsRow: React.FC = () => {
 
             {/* Revenue Line Spline */}
             <path
-              d="M 10 130 C 40 110, 60 120, 90 90 C 120 100, 150 70, 180 50 C 210 65, 240 40, 270 30 C 300 45, 330 20, 390 10"
+              d="M 10 120 C 40 100, 60 110, 90 80 C 120 90, 150 60, 180 40 C 210 55, 240 30, 270 25 C 300 35, 330 15, 390 10"
               fill="none"
               stroke="#10B981"
               strokeWidth="3"
@@ -86,22 +89,20 @@ export const AdminAnalyticsRow: React.FC = () => {
             />
 
             {/* Interactive Data Nodes */}
-            <circle cx="90" cy="90" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
-            <circle cx="180" cy="50" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
-            <circle cx="270" cy="30" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
+            <circle cx="90" cy="80" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
+            <circle cx="180" cy="40" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
+            <circle cx="270" cy="25" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
             <circle cx="390" cy="10" r="4.5" className="fill-white stroke-emerald-500 stroke-[3]" />
-          </svg>
 
-          {/* X Axis Day Labels */}
-          <div className="flex justify-between text-[10px] text-slate-400 font-mono mt-2 pt-2 border-t border-slate-100">
-            <span>1</span>
-            <span>5</span>
-            <span>10</span>
-            <span>15</span>
-            <span>20</span>
-            <span>25</span>
-            <span>30</span>
-          </div>
+            {/* X-Axis Day Labels - Positioned directly inside SVG for 100% precision & zero overflow */}
+            <text x="10" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">1</text>
+            <text x="73" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">5</text>
+            <text x="136" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">10</text>
+            <text x="200" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">15</text>
+            <text x="263" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">20</text>
+            <text x="326" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">25</text>
+            <text x="390" y="158" textAnchor="middle" fontSize="10" fill="#94A3B8" fontFamily="monospace">30</text>
+          </svg>
         </div>
       </div>
 

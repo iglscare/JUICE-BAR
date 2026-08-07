@@ -87,7 +87,7 @@ export const AdminHomepageBuilderView: React.FC<AdminHomepageBuilderViewProps> =
         <div>
           <div className="flex items-center gap-2">
             <h2 className="font-serif text-2xl font-bold text-slate-900">
-              Visual Homepage Builder & CMS Workflow
+              Visual Homepage Builder & Page Editor
             </h2>
             <span className="bg-purple-100 text-purple-900 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-purple-600" /> LIVE DRAFT
@@ -171,7 +171,7 @@ export const AdminHomepageBuilderView: React.FC<AdminHomepageBuilderViewProps> =
           }`}
         >
           <MessageSquare className="w-3.5 h-3.5" />
-          <span>Testimonials CMS</span>
+          <span>Testimonials Editor</span>
         </button>
       </div>
 
@@ -335,7 +335,7 @@ export const AdminHomepageBuilderView: React.FC<AdminHomepageBuilderViewProps> =
         </div>
       )}
 
-      {/* TAB 3: TESTIMONIALS CMS */}
+      {/* TAB 3: TESTIMONIALS EDITOR */}
       {activeTab === 'testimonials' && (
         <div className="bg-white rounded-[28px] p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)] space-y-6">
           <div className="flex items-center justify-between">

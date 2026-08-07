@@ -7,9 +7,14 @@ import './HeroSection.css';
 interface HeroSectionProps {
   onOpenCart?: () => void;
   onOpenLogin?: () => void;
+  isStoreOpen?: boolean;
 }
 
-export const HeroSectionComponent: React.FC<HeroSectionProps> = () => {
+export const HeroSectionComponent: React.FC<HeroSectionProps> = ({
+  onOpenCart,
+  onOpenLogin,
+  isStoreOpen = true,
+}) => {
   const customEase = [0.16, 1, 0.3, 1] as const;
 
   // Scroll animations for 3D can wrapper
@@ -34,15 +39,24 @@ export const HeroSectionComponent: React.FC<HeroSectionProps> = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, ease: customEase }}
         >
-          {/* Subtitle */}
+          {/* Subtitle with Red/Green Store Status Dot */}
           <motion.div
             className="hero-subtitle-line"
             initial={{ y: 16, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.2, duration: 0.8, ease: customEase }}
           >
-            <span className="hero-black-dot" />
-            <span className="hero-subtitle-text">Peak Fitness Energy 2026</span>
+            <span
+              className={`hero-status-dot ${
+                isStoreOpen ? 'hero-dot-open' : 'hero-dot-closed'
+              }`}
+            />
+            <span className="hero-subtitle-text">
+              <strong className={isStoreOpen ? 'text-emerald-600 font-bold' : 'text-rose-600 font-bold'}>
+                {isStoreOpen ? 'Store Open' : 'Store Closed'}
+              </strong>{' '}
+              • Peak Fitness Energy 2026
+            </span>
           </motion.div>
 
           {/* Heading */}

@@ -10,6 +10,7 @@ import { PartnerSection } from './components/PartnerSection';
 import { Footer } from './components/Footer';
 import { CopyrightBar } from './components/CopyrightBar';
 import { BottomNav } from './components/BottomNav';
+import { AnimatedPaperMenu } from './components/AnimatedPaperMenu';
 
 // QR Digital Ordering Components & Store
 import { useTableSessionStore } from './store/tableSessionStore';
@@ -22,6 +23,12 @@ import { KitchenAdminPanel } from './components/qr/KitchenAdminPanel';
 import { PRODUCTS_DATA } from './data/products';
 import { Product, CartItem, User } from './types';
 import { QrCode, ChefHat, Store, Sparkles, CheckCircle2 } from 'lucide-react';
+import {
+  fetchProductsFromSupabase,
+  updateProductPriceInSupabase,
+  toggleProductStockInSupabase,
+  addProductToSupabase,
+} from './lib/supabaseDataService';
 
 // Lazy loading heavy admin pages
 const LoginModal = lazy(() => import('./components/LoginModal'));
@@ -29,6 +36,7 @@ const AdminDashboard = lazy(() => import('./components/AdminDashboard'));
 const AdminPage = lazy(() => import('./components/AdminPage'));
 const CartDrawer = lazy(() => import('./components/CartDrawer'));
 const BookingModal = lazy(() => import('./components/BookingModal'));
+const ProductsPage = lazy(() => import('./components/ProductsPage'));
 
 const marqueeJuiceImages = [
   'https://images.unsplash.com/photo-1622597467836-f3285f2131b7?auto=format&fit=crop&w=400&q=75',
@@ -45,7 +53,7 @@ const duplicatedMarqueeImages = [...marqueeJuiceImages, ...marqueeJuiceImages];
 
 export const App: React.FC = () => {
   // Navigation / Mode State: 'store' by default (Main Website Window)
-  const [appMode, setAppMode] = useState<'store' | 'qr_catalog' | 'kitchen' | 'admin'>('store');
+  const [appMode, setAppMode] = useState<'store' | 'products' | 'qr_catalog' | 'kitchen' | 'admin'>('store');
 
   // QR Session Store
   const {
@@ -73,6 +81,8 @@ export const App: React.FC = () => {
         setAppMode('store'); // Set Main Website as default window after QR scan!
       } else if (hash === '#admin' || path === '/admin') {
         setAppMode('admin');
+      } else if (hash === '#products' || path === '/products') {
+        setAppMode('products');
       } else if (hash === '#kitchen' || path === '/kitchen') {
         setAppMode('kitchen');
       }
@@ -89,14 +99,46 @@ export const App: React.FC = () => {
 
   // Main website store state
   const [products, setProducts] = useState<Product[]>(PRODUCTS_DATA);
+  const [isSupabaseConnected, setIsSupabaseConnected] = useState<boolean>(false);
+
+  // Fetch real data from Supabase on mount
+  useEffect(() => {
+    let isMounted = true;
+    async function loadRealData() {
+      const res = await fetchProductsFromSupabase();
+      if (isMounted) {
+        setProducts(res.data);
+        setIsSupabaseConnected(res.isSupabase);
+      }
+    }
+    loadRealData();
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
   const [cart, setCart] = useState<CartItem[]>([]);
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  // Store Open / Closed Status
+  const [isStoreOpen, setIsStoreOpen] = useState<boolean>(() => {
+    return localStorage.getItem('fjb_is_store_open') !== 'false';
+  });
+
+  const handleToggleStoreStatus = useCallback(() => {
+    setIsStoreOpen((prev) => {
+      const next = !prev;
+      localStorage.setItem('fjb_is_store_open', String(next));
+      return next;
+    });
+  }, []);
 
   // Modals State
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [isAdminOpen, setIsAdminOpen] = useState(false);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [isPaperMenuOpen, setIsPaperMenuOpen] = useState(false);
 
   const handleOpenCart = useCallback(() => setIsCartOpen(true), []);
   const handleCloseCart = useCallback(() => setIsCartOpen(false), []);
@@ -104,10 +146,16 @@ export const App: React.FC = () => {
   const handleCloseLogin = useCallback(() => setIsLoginOpen(false), []);
   const handleOpenBooking = useCallback(() => setIsBookingOpen(true), []);
   const handleCloseBooking = useCallback(() => setIsBookingOpen(false), []);
+  const handleOpenPaperMenu = useCallback(() => setIsPaperMenuOpen(true), []);
+  const handleClosePaperMenu = useCallback(() => setIsPaperMenuOpen(false), []);
   const handleCloseAdmin = useCallback(() => setIsAdminOpen(false), []);
   const handleLogout = useCallback(() => setCurrentUser(null), []);
 
   const handleAddToCart = useCallback((product: Product) => {
+    if (!isStoreOpen) {
+      alert('⚠️ The store is currently closed for live orders. Re-opens daily at 7:00 AM.');
+      return;
+    }
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
@@ -119,7 +167,7 @@ export const App: React.FC = () => {
       }
       return [...prev, { product, quantity: 1 }];
     });
-  }, []);
+  }, [isStoreOpen]);
 
   const handleUpdateQuantity = useCallback((productId: string, delta: number) => {
     setCart((prev) =>
@@ -145,18 +193,25 @@ export const App: React.FC = () => {
     setProducts((prev) =>
       prev.map((p) => (p.id === productId ? { ...p, price: newPrice } : p))
     );
+    updateProductPriceInSupabase(productId, newPrice);
   }, []);
 
   const handleToggleStock = useCallback((productId: string) => {
     setProducts((prev) =>
-      prev.map((p) =>
-        p.id === productId ? { ...p, inStock: p.inStock === false } : p
-      )
+      prev.map((p) => {
+        if (p.id === productId) {
+          const newInStock = p.inStock === false;
+          toggleProductStockInSupabase(productId, p.inStock ?? true);
+          return { ...p, inStock: newInStock };
+        }
+        return p;
+      })
     );
   }, []);
 
   const handleAddProduct = useCallback((newProd: Product) => {
     setProducts((prev) => [newProd, ...prev]);
+    addProductToSupabase(newProd);
   }, []);
 
   const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
@@ -177,7 +232,54 @@ export const App: React.FC = () => {
           onReturnToStore={() => setAppMode('store')}
           currentUser={currentUser}
           onLogout={handleLogout}
+          isStoreOpen={isStoreOpen}
+          onToggleStoreStatus={handleToggleStoreStatus}
         />
+      </Suspense>
+    );
+  }
+
+  // 2. RENDER DEDICATED PRODUCTS PAGE IF ROUTE IS #products
+  if (appMode === 'products') {
+    return (
+      <Suspense fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-50">
+          <div className="w-8 h-8 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin" />
+        </div>
+      }>
+        <ProductsPage
+          products={products}
+          onAddToCart={handleAddToCart}
+          cartCount={cartCount}
+          onOpenCart={handleOpenCart}
+          onOpenLogin={handleOpenLogin}
+          onOpenAdmin={() => setAppMode('admin')}
+          onNavigatePage={(page) => setAppMode(page)}
+          currentUser={currentUser}
+          onLogout={handleLogout}
+          onOpenBooking={handleOpenBooking}
+        />
+
+        <BottomNav onOpenBooking={handleOpenPaperMenu} />
+
+        <AnimatedPaperMenu
+          isOpen={isPaperMenuOpen}
+          onClose={handleClosePaperMenu}
+          products={products}
+          onAddToCart={handleAddToCart}
+          onOpenCart={handleOpenCart}
+        />
+
+        {isCartOpen && (
+          <CartDrawer
+            isOpen={isCartOpen}
+            onClose={handleCloseCart}
+            cartItems={cart}
+            onUpdateQuantity={handleUpdateQuantity}
+            onRemoveItem={handleRemoveItem}
+            onClearCart={handleClearCart}
+          />
+        )}
       </Suspense>
     );
   }
@@ -206,26 +308,15 @@ export const App: React.FC = () => {
   // 4. RENDER DEFAULT MAIN BRAND WEBSITE (HERO + 3D CAN + PRODUCTS + FOOTER)
   return (
     <div className="min-h-screen bg-white text-[#051A24] font-sans selection:bg-[#051A24] selection:text-white relative">
-      {/* Top Banner when QR Table is Assigned */}
-      {tableId && (
-        <div className="bg-[#051A24] text-white text-xs font-semibold py-2.5 px-4 text-center flex items-center justify-center gap-2 border-b border-slate-800 shadow-md">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>
-            Table #{tableId} Assigned Automatically • Direct Self-Service • Session: {sessionToken}
-          </span>
-          {activeOrder && (
-            <button
-              onClick={() => {
-                setAppMode('qr_catalog');
-                setActiveView('status');
-              }}
-              className="ml-3 bg-amber-400 hover:bg-amber-300 text-[#051A24] font-extrabold px-3 py-0.5 rounded-full text-[11px] transition-colors"
-            >
-              Track Order #{activeOrder.id} →
-            </button>
-          )}
+      {/* Store Closed Banner */}
+      {!isStoreOpen && (
+        <div className="bg-rose-950 text-rose-100 text-xs font-bold py-2.5 px-4 text-center flex items-center justify-center gap-2 border-b border-rose-800 shadow-md">
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse" />
+          <span>STORE CLOSED: Kitchen is currently offline for live ordering • Pre-orders available for 7:00 AM</span>
         </div>
       )}
+
+
 
       {/* Navigation Header with Table Badge */}
       <Navbar
@@ -233,6 +324,8 @@ export const App: React.FC = () => {
         onOpenCart={handleOpenCart}
         onOpenLogin={handleOpenLogin}
         onOpenAdmin={() => setAppMode('admin')}
+        onNavigatePage={(page) => setAppMode(page)}
+        currentPage={appMode}
         currentUser={currentUser}
         onLogout={handleLogout}
         tableId={tableId}
@@ -242,6 +335,7 @@ export const App: React.FC = () => {
       <HeroSection
         onOpenCart={handleOpenCart}
         onOpenLogin={handleOpenLogin}
+        isStoreOpen={isStoreOpen}
       />
 
       {/* Infinite Marquee */}
@@ -288,7 +382,16 @@ export const App: React.FC = () => {
       <CopyrightBar />
 
       {/* Fixed Bottom Nav */}
-      <BottomNav onOpenBooking={handleOpenCart} />
+      <BottomNav onOpenBooking={handleOpenPaperMenu} />
+
+      {/* Animated Artisan Paper Menu */}
+      <AnimatedPaperMenu
+        isOpen={isPaperMenuOpen}
+        onClose={handleClosePaperMenu}
+        products={products}
+        onAddToCart={handleAddToCart}
+        onOpenCart={handleOpenCart}
+      />
 
       {/* Modals & Drawers */}
       <Suspense fallback={null}>

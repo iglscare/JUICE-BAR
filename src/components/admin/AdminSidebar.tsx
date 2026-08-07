@@ -14,58 +14,40 @@ import {
   UserCheck,
   Settings,
   Headphones,
-  Shield
+  Shield,
+  Store,
+  LogOut,
 } from 'lucide-react';
 
 interface SidebarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   onCloseMobile?: () => void;
+  onReturnToStore?: () => void;
+  onLogout?: () => void;
 }
 
 const navItems = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { id: 'orders', label: 'Kitchen Orders', icon: ShoppingBag, badge: '5 LIVE', badgeColor: 'bg-emerald-500 text-white' },
   { id: 'qr_tables', label: 'QR Table Manager', icon: QrCode, badge: 'QR', badgeColor: 'bg-sky-100 text-sky-800' },
-  { id: 'catalog', label: 'Product CMS', icon: Package },
+  { id: 'catalog', label: 'Product Catalog', icon: Package },
   { id: 'coupons', label: 'Coupons & Promos', icon: Tag },
   { id: 'reviews', label: 'Customer Reviews', icon: Star, badge: '4.9★', badgeColor: 'bg-amber-100 text-amber-900' },
-  { id: 'homepage_builder', label: 'Homepage Builder', icon: Sparkles, badge: 'CMS', badgeColor: 'bg-purple-100 text-purple-800' },
-  { id: 'customers', label: 'Customers & VIPs', icon: Users },
-  { id: 'media_library', label: 'Media Library', icon: Image },
   { id: 'analytics', label: 'Sales Analytics', icon: BarChart3 },
   { id: 'staff', label: 'Staff & Security (RLS)', icon: UserCheck },
   { id: 'settings', label: 'Store Settings', icon: Settings },
 ];
 
-export const AdminSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, onCloseMobile }) => {
+export const AdminSidebar: React.FC<SidebarProps> = ({
+  activeTab,
+  setActiveTab,
+  onCloseMobile,
+  onReturnToStore,
+  onLogout,
+}) => {
   return (
     <aside className="w-full lg:w-[260px] shrink-0 flex flex-col gap-6">
-      {/* Top Dark Branding Card */}
-      <div className="bg-[#08151D] text-white p-5 rounded-[24px] shadow-lg border border-slate-800/80 relative overflow-hidden">
-        <div className="flex items-center gap-3.5 mb-3">
-          <div className="w-10 h-10 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 shrink-0">
-            <Shield className="w-5 h-5" />
-          </div>
-          <div>
-            <span className="text-[11px] font-mono uppercase text-slate-400 block tracking-wider">
-              Smart QR Ordering
-            </span>
-            <h2 className="font-serif text-lg font-bold text-white leading-none">
-              Kitchen Admin
-            </h2>
-          </div>
-        </div>
-
-        <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[10px] font-mono text-slate-300">
-          <span>FITNESS JUICE BAR</span>
-          <span className="flex items-center gap-1.5 text-emerald-400 font-bold">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            LIVE KITCHEN
-          </span>
-        </div>
-      </div>
-
       {/* Floating Navigation Menu List */}
       <div className="bg-white/90 backdrop-blur-md rounded-[28px] p-3 shadow-[0_4px_25px_rgba(0,0,0,0.04)] border border-slate-100 flex flex-col gap-1">
         {navItems.map((item) => {
@@ -110,6 +92,40 @@ export const AdminSidebar: React.FC<SidebarProps> = ({ activeTab, setActiveTab, 
             </button>
           );
         })}
+
+        {/* Sidebar Divider & Exit Actions */}
+        <div className="my-1 border-t border-slate-100" />
+
+        {onReturnToStore && (
+          <button
+            onClick={() => {
+              onReturnToStore();
+              if (onCloseMobile) onCloseMobile();
+            }}
+            className="flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-bold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <Store className="w-4 h-4 text-slate-500" />
+              <span>View Storefront</span>
+            </div>
+            <span className="text-[10px] text-slate-400">↗</span>
+          </button>
+        )}
+
+        {onLogout && (
+          <button
+            onClick={() => {
+              onLogout();
+              if (onCloseMobile) onCloseMobile();
+            }}
+            className="flex items-center justify-between px-4 py-2.5 rounded-2xl text-xs font-bold text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <LogOut className="w-4 h-4 text-rose-500" />
+              <span>Log Out Account</span>
+            </div>
+          </button>
+        )}
       </div>
 
       {/* Bottom Support Callout Card */}

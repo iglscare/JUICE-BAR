@@ -17,6 +17,7 @@ import {
   Globe
 } from 'lucide-react';
 import { Product } from '../../types';
+import { ImageUploader } from './ImageUploader';
 
 interface AdminProductsViewProps {
   products: Product[];
@@ -187,7 +188,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
         <div>
           <div className="flex items-center gap-2">
             <h2 className="font-serif text-2xl font-bold text-slate-900">
-              Product CMS & Catalog Management
+              Product Catalog & Inventory Management
             </h2>
             <span className="bg-emerald-100 text-emerald-800 text-xs font-mono font-bold px-2.5 py-0.5 rounded-full">
               {filteredProducts.length} Items
@@ -368,7 +369,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-900 hover:text-emerald-600 transition-colors cursor-pointer"
               >
                 <Edit3 className="w-3.5 h-3.5" />
-                <span>Edit CMS</span>
+                <span>Edit Product</span>
               </button>
             </div>
           </motion.div>
@@ -388,7 +389,7 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-6">
                 <div>
                   <h3 className="font-serif text-2xl font-bold text-slate-900">
-                    {editingProduct ? 'Edit Juice CMS Product' : 'Create New Juice Product'}
+                    {editingProduct ? 'Edit Juice Product' : 'Create New Juice Product'}
                   </h3>
                   <p className="text-xs text-slate-500 mt-0.5">
                     Configure pricing, specifications, image URLs, and SEO metadata.
@@ -469,12 +470,11 @@ export const AdminProductsView: React.FC<AdminProductsViewProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">Image Asset URL</label>
-                  <input
-                    type="text"
+                  <ImageUploader
                     value={formData.imageUrl || formData.image || ''}
-                    onChange={(e) => setFormData({ ...formData, imageUrl: e.target.value, image: e.target.value })}
-                    className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-slate-900 focus:outline-none focus:border-emerald-500 font-mono"
+                    onChange={(url) => setFormData({ ...formData, imageUrl: url, image: url })}
+                    bucketName="juice-products"
+                    label="Product Image Asset (Supabase Storage Bucket)"
                   />
                 </div>
 

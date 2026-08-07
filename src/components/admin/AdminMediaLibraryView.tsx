@@ -12,8 +12,10 @@ import {
   Search,
   Filter,
   Eye,
-  X
+  X,
+  Database
 } from 'lucide-react';
+import { ImageUploader } from './ImageUploader';
 
 interface AdminMediaLibraryViewProps {
   assets: MediaAsset[];
@@ -30,6 +32,8 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [previewAsset, setPreviewAsset] = useState<MediaAsset | null>(null);
+  const [isUploadModalOpen, setIsUploadModalOpen] = useState(false);
+  const [uploadedUrl, setUploadedUrl] = useState('');
 
   const filteredAssets = assets.filter((a) => {
     const matchesSearch = a.name.toLowerCase().includes(searchQuery.toLowerCase());
@@ -43,18 +47,21 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
     setTimeout(() => setCopiedId(null), 2000);
   };
 
-  const handleSimulateUpload = () => {
+  const handleSaveUploadedAsset = () => {
+    if (!uploadedUrl) return;
     const newAsset: MediaAsset = {
       id: `media-${Date.now()}`,
-      name: `juice_shoot_${Math.floor(Math.random() * 100)}.png`,
-      url: '/cold_press_elixir.png',
+      name: `supabase_asset_${Date.now().toString().slice(-4)}.png`,
+      url: uploadedUrl,
       type: 'image',
-      size: '1.6 MB',
+      size: '1.8 MB',
       dimensions: '1200x1200',
       uploadedAt: new Date().toISOString().split('T')[0],
       category: 'Products',
     };
     onUploadAsset(newAsset);
+    setUploadedUrl('');
+    setIsUploadModalOpen(false);
   };
 
   return (
@@ -71,16 +78,16 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-500 mt-1">
-            Store product photography, 3D renders, video banners, and promotional artwork.
+            Store product photography, 3D renders, video banners, and promotional artwork directly in Supabase Storage.
           </p>
         </div>
 
         <button
-          onClick={handleSimulateUpload}
+          onClick={() => setIsUploadModalOpen(true)}
           className="bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-3 rounded-full flex items-center gap-2 shadow-md transition-all cursor-pointer"
         >
           <UploadCloud className="w-4 h-4" />
-          <span>Upload New Asset</span>
+          <span>Upload to Supabase Storage</span>
         </button>
       </div>
 
@@ -98,11 +105,11 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
-          {['all', 'Products', 'Hero', 'Studio', 'Banners'].map((cat) => (
+          {['all', 'Products', '3D Scans', 'Marketing', 'Video'].map((cat) => (
             <button
               key={cat}
               onClick={() => setSelectedCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition-all cursor-pointer ${
                 selectedCategory === cat
                   ? 'bg-slate-900 text-white'
                   : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
@@ -114,65 +121,59 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
         </div>
       </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+      {/* Media Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {filteredAssets.map((asset) => (
           <motion.div
             key={asset.id}
             layout
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="bg-white rounded-[24px] p-4 border border-slate-100 shadow-sm hover:shadow-md transition-all flex flex-col justify-between group"
+            className="bg-white rounded-[24px] p-4 border border-slate-100 shadow-[0_4px_20px_rgba(0,0,0,0.03)] flex flex-col justify-between space-y-3 group hover:border-emerald-200 transition-all"
           >
-            <div>
-              <div className="flex items-center justify-between gap-1 mb-2">
-                <span className="text-[10px] font-mono font-bold uppercase text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
-                  {asset.category}
-                </span>
+            <div className="relative aspect-square rounded-2xl bg-slate-50 overflow-hidden flex items-center justify-center border border-slate-100">
+              {asset.type === 'video' ? (
+                <video src={asset.url} className="w-full h-full object-cover" />
+              ) : (
+                <img src={asset.url} alt={asset.name} className="w-full h-full object-cover" />
+              )}
 
+              <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                <button
+                  onClick={() => setPreviewAsset(asset)}
+                  className="p-2 rounded-full bg-white/90 hover:bg-white text-slate-900 shadow-md transition-transform hover:scale-110"
+                  title="Preview asset"
+                >
+                  <Eye className="w-4 h-4" />
+                </button>
                 <button
                   onClick={() => onDeleteAsset(asset.id)}
-                  className="p-1 rounded-full text-slate-300 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                  className="p-2 rounded-full bg-rose-600 hover:bg-rose-700 text-white shadow-md transition-transform hover:scale-110"
+                  title="Delete asset"
                 >
-                  <Trash2 className="w-3.5 h-3.5" />
+                  <Trash2 className="w-4 h-4" />
                 </button>
               </div>
 
-              {/* Media Thumbnail */}
-              <div
-                onClick={() => setPreviewAsset(asset)}
-                className="w-full h-36 rounded-2xl bg-slate-50 overflow-hidden mb-3 border border-slate-100 relative cursor-pointer group-hover:opacity-90 transition-opacity"
-              >
-                {asset.type === 'video' ? (
-                  <video src={asset.url} className="w-full h-full object-cover" />
-                ) : (
-                  <img
-                    src={asset.url}
-                    alt={asset.name}
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.currentTarget.src = '/cold_press_elixir.png';
-                    }}
-                  />
-                )}
+              <span className="absolute top-2 left-2 text-[10px] font-mono font-bold bg-white/90 text-slate-800 px-2 py-0.5 rounded-full shadow-sm">
+                {asset.category}
+              </span>
+            </div>
 
-                <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white">
-                  <Eye className="w-5 h-5" />
-                </div>
-              </div>
-
-              <h4 className="font-mono text-xs font-bold text-slate-900 truncate mb-1">
+            <div>
+              <h4 className="font-mono text-xs font-bold text-slate-900 truncate" title={asset.name}>
                 {asset.name}
               </h4>
-              <p className="text-[10px] text-slate-400 font-mono mb-3">
-                {asset.size} • {asset.dimensions}
-              </p>
+              <div className="flex items-center justify-between text-[10px] text-slate-400 font-mono mt-1">
+                <span>{asset.size}</span>
+                <span>{asset.uploadedAt}</span>
+              </div>
             </div>
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between">
               <button
                 onClick={() => handleCopyLink(asset.url, asset.id)}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded-full bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-[11px] border border-slate-200 transition-colors cursor-pointer"
+                className="w-full text-xs text-slate-600 font-bold hover:text-emerald-600 flex items-center justify-center gap-1.5 py-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 transition-colors"
               >
                 {copiedId === asset.id ? (
                   <>
@@ -190,6 +191,60 @@ export const AdminMediaLibraryView: React.FC<AdminMediaLibraryViewProps> = ({
           </motion.div>
         ))}
       </div>
+
+      {/* UPLOAD MODAL */}
+      <AnimatePresence>
+        {isUploadModalOpen && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-[32px] p-6 max-w-lg w-full border border-slate-100 shadow-2xl space-y-4"
+            >
+              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div className="flex items-center gap-2">
+                  <Database className="w-5 h-5 text-emerald-600" />
+                  <h3 className="font-serif text-lg font-bold text-slate-900">
+                    Upload to Supabase Storage Bucket
+                  </h3>
+                </div>
+                <button
+                  onClick={() => setIsUploadModalOpen(false)}
+                  className="p-2 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <ImageUploader
+                value={uploadedUrl}
+                onChange={setUploadedUrl}
+                bucketName="juice-products"
+                label="Select media asset file"
+              />
+
+              <div className="pt-3 border-t border-slate-100 flex items-center justify-end gap-3 text-xs">
+                <button
+                  type="button"
+                  onClick={() => setIsUploadModalOpen(false)}
+                  className="px-4 py-2 rounded-full bg-slate-100 text-slate-700 font-bold hover:bg-slate-200"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  disabled={!uploadedUrl}
+                  onClick={handleSaveUploadedAsset}
+                  className="px-5 py-2 rounded-full bg-emerald-600 text-white font-bold hover:bg-emerald-700 shadow-md disabled:opacity-50"
+                >
+                  Add to Media Library
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* PREVIEW MODAL */}
       <AnimatePresence>
