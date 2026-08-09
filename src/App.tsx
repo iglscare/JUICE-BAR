@@ -268,6 +268,7 @@ export const App: React.FC = () => {
           products={products}
           onAddToCart={handleAddToCart}
           onOpenCart={handleOpenCart}
+          cartCount={cartCount}
         />
 
         {isCartOpen && (
@@ -329,6 +330,7 @@ export const App: React.FC = () => {
         currentUser={currentUser}
         onLogout={handleLogout}
         tableId={tableId}
+        onOpenMagazine={handleOpenPaperMenu}
       />
 
       {/* Hero Section */}
@@ -336,6 +338,7 @@ export const App: React.FC = () => {
         onOpenCart={handleOpenCart}
         onOpenLogin={handleOpenLogin}
         isStoreOpen={isStoreOpen}
+        onOpenMagazine={handleOpenPaperMenu}
       />
 
       {/* Infinite Marquee */}
@@ -384,13 +387,14 @@ export const App: React.FC = () => {
       {/* Fixed Bottom Nav */}
       <BottomNav onOpenBooking={handleOpenPaperMenu} />
 
-      {/* Animated Artisan Paper Menu */}
+      {/* Animated 3D Magazine Menu */}
       <AnimatedPaperMenu
         isOpen={isPaperMenuOpen}
         onClose={handleClosePaperMenu}
         products={products}
         onAddToCart={handleAddToCart}
         onOpenCart={handleOpenCart}
+        cartCount={cartCount}
       />
 
       {/* Modals & Drawers */}

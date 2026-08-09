@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import { Zap, Droplet, Package } from 'lucide-react';
+import { Zap, Droplet, Package, BookOpen } from 'lucide-react';
 import { Monster3DCan } from './Monster3DCan';
 import './HeroSection.css';
 
@@ -8,12 +8,14 @@ interface HeroSectionProps {
   onOpenCart?: () => void;
   onOpenLogin?: () => void;
   isStoreOpen?: boolean;
+  onOpenMagazine?: () => void;
 }
 
 export const HeroSectionComponent: React.FC<HeroSectionProps> = ({
   onOpenCart,
   onOpenLogin,
   isStoreOpen = true,
+  onOpenMagazine,
 }) => {
   const customEase = [0.16, 1, 0.3, 1] as const;
 
@@ -90,8 +92,17 @@ export const HeroSectionComponent: React.FC<HeroSectionProps> = ({
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.5, duration: 0.8, ease: customEase }}
           >
-            <a href="#catalog" className="hero-btn-dark">
-              See Features
+            {onOpenMagazine && (
+              <button
+                onClick={onOpenMagazine}
+                className="hero-btn-dark flex items-center gap-2 shadow-lg hover:shadow-emerald-500/20 cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-emerald-400" />
+                <span>3D Magazine Menu</span>
+              </button>
+            )}
+            <a href="#catalog" className={onOpenMagazine ? "hero-btn-outlined" : "hero-btn-dark"}>
+              See Products
             </a>
             <a href="#pricing" className="hero-btn-outlined">
               How It Works

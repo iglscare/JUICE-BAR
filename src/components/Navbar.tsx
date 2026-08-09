@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { ShoppingBag, User as UserIcon, Shield, Menu, X, Package, Search } from 'lucide-react';
+import { ShoppingBag, User as UserIcon, Shield, Menu, X, Package, Search, BookOpen, Sparkles } from 'lucide-react';
 import { Button } from './Button';
 import { FitnessLogo } from './FitnessLogo';
 import { User, Product } from '../types';
@@ -15,6 +15,7 @@ interface NavbarProps {
   currentUser: User | null;
   onLogout: () => void;
   tableId?: number | null;
+  onOpenMagazine?: () => void;
 }
 
 export const NavbarComponent: React.FC<NavbarProps> = ({
@@ -27,6 +28,7 @@ export const NavbarComponent: React.FC<NavbarProps> = ({
   currentUser,
   onLogout,
   tableId,
+  onOpenMagazine,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('home');

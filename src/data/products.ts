@@ -192,5 +192,133 @@ export const PRODUCTS_DATA: Product[] = [
     image: '🍦 🥛 ⚡',
     imageUrl: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=800&q=80',
     inStock: true
+  },
+  {
+    id: 'deep-green-chlorophyll',
+    name: 'Deep Green Chlorophyll Cleanse',
+    subtext: 'Kale, spinach, cucumber, green apple, organic spirulina & ginger.',
+    category: 'cleanse',
+    price: 13.50,
+    rating: 4.9,
+    reviewsCount: 168,
+    badge: 'POPULAR CLEANSE',
+    specs: {
+      protein: '6g Plant Amino',
+      caffeine: '0mg Clean Energy',
+      calories: 95,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Organic Tuscan Kale', 'Baby Spinach', 'Crisp Cucumber',
+      'Green Apple', 'Spirulina Extract', 'Cold-Pressed Lemon'
+    ],
+    nutrition: {
+      potassium: '380mg',
+      calcium: '180mg',
+      vitaminA: '320mcg',
+      vitaminD: '0mcg',
+      iron: '2.4mg'
+    },
+    pairing: 'Morning Reset, Cellular Alkalizer, Detox Day',
+    image: '🥬 🍏 💧',
+    imageUrl: 'https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'citrus-charcoal-detox',
+    name: 'Activated Charcoal Citrus Detox',
+    subtext: 'Cold-pressed lemon, coconut activated charcoal & raw agave.',
+    category: 'cleanse',
+    price: 13.00,
+    rating: 4.8,
+    reviewsCount: 140,
+    badge: 'DETOX HERO',
+    specs: {
+      protein: '2g Plant Extract',
+      caffeine: '0mg Clean Energy',
+      calories: 85,
+      sugar: '0g Added',
+      volume: '16 fl oz (473ml)'
+    },
+    ingredients: [
+      'Activated Coconut Charcoal', 'Sicilian Lemon Juice', 'Filtered Alkaline Water',
+      'Organic Agave Nectar', 'Himalayan Pink Rock Salt'
+    ],
+    nutrition: {
+      potassium: '190mg',
+      calcium: '90mg',
+      vitaminA: '80mcg',
+      vitaminD: '0mcg',
+      iron: '0.8mg'
+    },
+    pairing: 'Weekend Flush, Digestive Harmony, Post-Cheat Meal',
+    image: '🖤 🍋 ⚡',
+    imageUrl: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'ginger-cayenne-fire-shot',
+    name: 'Ginger Cayenne Fire Shot',
+    subtext: 'Fresh root ginger, cayenne pepper, oregano oil & Meyer lemon.',
+    category: 'shot',
+    price: 6.50,
+    rating: 5.0,
+    reviewsCount: 310,
+    badge: 'IMMUNITY #1',
+    specs: {
+      protein: '1g Botanical',
+      caffeine: '0mg Clean Energy',
+      calories: 35,
+      sugar: '0g Added',
+      volume: '2 fl oz (60ml)'
+    },
+    ingredients: [
+      'Raw Peruvian Ginger Root', 'Cayenne Pepper Extract', 'Oil of Oregano',
+      'Fresh Squeezed Meyer Lemon', 'Black Pepper Extract (Piperine)'
+    ],
+    nutrition: {
+      potassium: '120mg',
+      calcium: '40mg',
+      vitaminA: '95mcg',
+      vitaminD: '0mcg',
+      iron: '0.5mg'
+    },
+    pairing: 'Instant Immunity Armor, Sinus Cleanser, Pre-Cardio',
+    image: '🧄 🌶️ ⚡',
+    imageUrl: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+    inStock: true
+  },
+  {
+    id: 'turmeric-gold-nitro-shot',
+    name: 'Raw Turmeric Gold Nitro Shot',
+    subtext: 'Cold-extracted golden turmeric root, black pepper & coconut oil.',
+    category: 'shot',
+    price: 6.50,
+    rating: 4.9,
+    reviewsCount: 225,
+    badge: 'ANTI-INFLAMMATORY',
+    specs: {
+      protein: '1g Botanical',
+      caffeine: '0mg Clean Energy',
+      calories: 40,
+      sugar: '0g Added',
+      volume: '2 fl oz (60ml)'
+    },
+    ingredients: [
+      'Fresh Hawaiian Turmeric Root', 'Cold-Pressed Orange Juice', 'Fractionated Coconut MCT',
+      'Black Peppercorn Infusion', 'Raw Honey Trace'
+    ],
+    nutrition: {
+      potassium: '140mg',
+      calcium: '60mg',
+      vitaminA: '110mcg',
+      vitaminD: '0mcg',
+      iron: '0.9mg'
+    },
+    pairing: 'Joint Health, Muscle Soreness Relief, Daily Shield',
+    image: '✨ 🍊 🛡️',
+    imageUrl: 'https://images.unsplash.com/photo-1534353473418-4cfa6c56fd38?auto=format&fit=crop&w=800&q=80',
+    inStock: true
   }
 ];
